@@ -1,5 +1,5 @@
 ---
-import { arabicRoutes, copyFor, learnCourse as c, routes, talks, translateArabic } from '../../data/content';
+import { arabicRoutes, copyFor, learnCourse as c, learnMidad, routes, talks, translateArabic } from '../../data/content';
 import type { Lang } from '../../data/content';
 import Icon from '../Icon.astro';
 
@@ -161,6 +161,22 @@ const host = new URL(c.url).host + new URL(c.url).pathname.replace(/\/$/, '');
     </div>
     <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-soft transition-transform duration-300 group-hover:translate-x-1">
       <Icon name="arrow-right" />
+    </span>
+  </a>
+
+  <a
+    href={learnMidad.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="glass group flex items-center justify-between gap-4 rounded-[28px] p-6 transition-transform hover:-translate-y-0.5 sm:p-8"
+  >
+    <div>
+      <p class="text-sm font-semibold text-muted">{localize(learnMidad.kicker)}</p>
+      <h2 class="mt-1 font-display text-xl font-bold sm:text-2xl">Midad</h2>
+      <p class="mt-1 max-w-[60ch] text-[15.5px] text-muted">{localize(learnMidad.text)}</p>
+    </div>
+    <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-soft transition-transform duration-300 group-hover:translate-x-1">
+      <Icon name="arrow-up-right" size={18} />
     </span>
   </a>
 
