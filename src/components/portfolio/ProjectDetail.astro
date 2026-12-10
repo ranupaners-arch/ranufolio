@@ -20,13 +20,18 @@ const quote = testimonials.find((q) => q.project === slug);
 const more = projects.filter((x) => x.slug !== slug);
 const host = new URL(p.url).host;
 const [intro, ...rest] = p.sections;
+const placeholders = p.detailPlaceholders !== false;
 const id = (s: string) => `${slug}-${s}`;
 const toc = [
   { id: id('top'), label: localize(intro.title) },
   ...rest.map((s) => ({ id: id(s.id), label: localize(s.title) })),
-  { id: id('challenge'), label: t.detail.challenge },
-  { id: id('approach'), label: t.detail.approach },
-  { id: id('result'), label: t.detail.result },
+  ...(placeholders
+    ? [
+        { id: id('challenge'), label: t.detail.challenge },
+        { id: id('approach'), label: t.detail.approach },
+        { id: id('result'), label: t.detail.result },
+      ]
+    : []),
 ];
 const h2 = 'scroll-mt-24 text-balance pt-8 text-[16px]/[1.4] font-medium';
 const para = 'article-text text-pretty text-[16px]/[1.6] text-fg-secondary [&_a]:text-fg';
@@ -44,7 +49,7 @@ const art = { gradient: p.gradient, url: p.url, image: p.image };
   tagline={localize(p.tagline)}
   toc={toc}
   art={art}
-  caption={t.detail.figureCaption}
+  caption={p.imageCaption ? localize(p.imageCaption) : t.detail.figureCaption}
 >
   <Fragment slot="meta">
     <span>{localize(p.role)}</span>
@@ -79,6 +84,9 @@ const art = { gradient: p.gradient, url: p.url, image: p.image };
     ))
   }
 
+  {
+    placeholders && (
+      <>
   <h2 id={id('challenge')} class={h2}>{t.detail.challenge}</h2>
   {dp.challenge.map((b) => <p class={para}>{localize(b)}</p>)}
 
@@ -129,6 +137,10 @@ const art = { gradient: p.gradient, url: p.url, image: p.image };
     </svg>
     <div class="article-text text-pretty text-[16px]/[1.6]">{localize(dp.callout)}</div>
   </aside>
+
+      </>
+    )
+  }
 
   <Fragment slot="footer">
     <p>

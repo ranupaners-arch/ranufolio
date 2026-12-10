@@ -63,6 +63,10 @@ export type Project = {
   role: Bilingual;
   year?: string;
   sections: Section[];
+  /** false = sembunyikan blok pengisi lorem (Tantangan, Pendekatan, Hasil, kutipan, callout) di halaman detail. Bawaan: tampil. */
+  detailPlaceholders?: boolean;
+  /** Keterangan di bawah gambar hero detail. Kosong = pakai teks bawaan (figureCaption). */
+  imageCaption?: Bilingual;
 };
 
 const soon: Bilingual = {
@@ -74,13 +78,71 @@ const soon: Bilingual = {
 // Tambahkan screenshot ke public/projects/ lalu isi field `image`.
 export const projects: Project[] = [
   {
-    slug: 'proyek-1',
-    name: 'lorem ipsum',
-    url: 'https://kukerjain.dev',
-    gradient: 'linear-gradient(135deg, #6a4cff 0%, #1a00b0 100%)',
-    tagline: { id: 'Ringkasan proyek menyusul.', en: 'Project summary coming soon.' },
-    role: { id: 'Developer', en: 'Developer' },
-    sections: [{ id: 'overview', title: { id: 'Ringkasan', en: 'Overview' }, body: [soon] }],
+    slug: 'midad',
+    name: 'Midad',
+    url: 'https://midad.web.id',
+    // Warna brand Midad dari design-system/tokens.css di repo midad-app: --brand dan --brand-strong.
+    gradient: 'linear-gradient(135deg, #0f766e 0%, #0b5a54 100%)',
+    image: '/projects/midad.png',
+    tagline: { id: 'Aplikasi web belajar bahasa Arab untuk pemula, gratis di browser.', en: 'A web app for learning Arabic from scratch, free in your browser.' },
+    role: { id: 'Founder & Developer', en: 'Founder & Developer' },
+    year: '2026',
+    detailPlaceholders: false,
+    imageCaption: { id: 'Tampilan landing page Midad di midad.web.id.', en: 'The Midad landing page at midad.web.id.' },
+    sections: [
+      {
+        id: 'overview',
+        title: { id: 'Ringkasan', en: 'Overview' },
+        body: [
+          {
+            id: 'Midad adalah aplikasi web untuk belajar bahasa Arab dari pemula: belajar kosakata, mendengar percakapan, dan melatih ucapan bersama Hudhud, langsung di browser. Gratis, tanpa iklan, dan tanpa perlu membuat akun.',
+            en: 'Midad is a web app for learning Arabic from scratch: learn words, hear conversations, and practise speaking with Hudhud, right in your browser. It is free, with no ads and no account needed.',
+          },
+          {
+            id: 'Midad cocok untuk pemula yang sudah bisa membaca huruf hijaiyah dan ingin mulai berbicara bahasa Arab.',
+            en: 'Midad is for beginners who can read the Arabic letters and want to start speaking Arabic.',
+          },
+        ],
+      },
+      {
+        id: 'features',
+        title: { id: 'Fitur', en: 'Features' },
+        body: [
+          {
+            id: 'Bisa dipasang sebagai aplikasi dan tetap jalan tanpa internet. Progres tersimpan di browser perangkat, dan cadangannya bisa disimpan dari halaman Akun sebelum ganti perangkat.',
+            en: 'It can be installed as an app and works without internet. Progress stays in the device’s browser, and a backup can be saved from the Account page before switching devices.',
+          },
+          {
+            id: 'Materi dan tombol berbahasa Arab, dengan terjemahan yang bisa dinyalakan saat dibutuhkan. Jawaban yang salah masuk ke daftar ulang.',
+            en: 'Lessons and buttons are in Arabic, with translations you can turn on when needed. Wrong answers go into a review list.',
+          },
+          {
+            id: 'Perjalanan belajarnya, Rihlah, berisi 64 level dalam empat marhalah dari A1 sampai B2, dibingkai sebagai satu pelayaran dari Nusantara ke Maghrib.',
+            en: 'The learning journey, Rihlah, has 64 levels in four stages from A1 to B2, framed as one voyage from Nusantara to the Maghreb.',
+          },
+        ],
+      },
+      {
+        id: 'stack',
+        title: { id: 'Stack', en: 'Stack' },
+        body: [
+          {
+            id: 'Aplikasi web (PWA) dibangun dengan React, TypeScript, dan Vite, memakai vite-plugin-pwa. Landing page memakai Astro. Aplikasi Android-nya sedang dikembangkan dengan Flutter.',
+            en: 'The web app (PWA) is built with React, TypeScript, and Vite, using vite-plugin-pwa. The landing page uses Astro. The Android app is being developed with Flutter.',
+          },
+        ],
+      },
+      {
+        id: 'status',
+        title: { id: 'Status', en: 'Status' },
+        body: [
+          {
+            id: 'Saat ini wahdah 1 sampai 3 (A1: salam, perkenalan, dan angka) sudah bisa dicoba di demo. Materi demo masih ditinjau pengajar bahasa Arab.',
+            en: 'For now, units 1 to 3 (A1: greetings, introductions, and numbers) are ready to try in the demo. The demo content is still being reviewed by Arabic teachers.',
+          },
+        ],
+      },
+    ],
   },
   {
     slug: 'proyek-2',
@@ -599,6 +661,21 @@ export const arabicCopy = {
 export const copyFor = (lang: Lang, locale?: 'ar') => locale === 'ar' ? arabicCopy : copy[lang];
 
 const arabicDataText: Record<string, string> = {
+  'A web app for learning Arabic from scratch, free in your browser.': 'تطبيق ويب لتعلم العربية للمبتدئين، مجانًا في المتصفح.',
+  'Founder & Developer': 'المؤسس والمطوّر',
+  'Midad is a web app for learning Arabic from scratch: learn words, hear conversations, and practise speaking with Hudhud, right in your browser. It is free, with no ads and no account needed.': 'مداد تطبيق ويب لتعلم العربية للمبتدئين: تتعلم المفردات، وتستمع إلى الحوارات، ثم تتدرب على النطق مع الهدهد، مباشرة في المتصفح. وهو مجاني، بلا إعلانات وبلا حساب.',
+  'Midad is for beginners who can read the Arabic letters and want to start speaking Arabic.': 'مداد مناسب للمبتدئين الذين يعرفون قراءة الحروف العربية ويريدون أن يبدؤوا الكلام بالعربية.',
+  'Features': 'المزايا',
+  'It can be installed as an app and works without internet. Progress stays in the device’s browser, and a backup can be saved from the Account page before switching devices.': 'يمكن تثبيته كتطبيق ويعمل دون اتصال بالإنترنت. يُحفظ التقدم في متصفح جهازك، ويمكنك حفظ نسخة احتياطية من صفحة الحساب قبل تغيير الجهاز.',
+  'Lessons and buttons are in Arabic, with translations you can turn on when needed. Wrong answers go into a review list.': 'تظهر الدروس والأزرار بالعربية، والترجمة متاحة عندما تحتاج إليها. وتدخل الإجابات الخاطئة قائمة المراجعة.',
+  'The learning journey, Rihlah, has 64 levels in four stages from A1 to B2, framed as one voyage from Nusantara to the Maghreb.': 'تتكون رحلة التعلّم، «الرحلة»، من ٦٤ مستوى في أربع مراحل من A1 إلى B2، في رحلة بحرية واحدة من نُوسَانْتَارَا إلى المَغْرِب العَرَبي.',
+  'Stack': 'التقنيات المستخدمة',
+  'The web app (PWA) is built with React, TypeScript, and Vite, using vite-plugin-pwa. The landing page uses Astro. The Android app is being developed with Flutter.': 'بُني تطبيق الويب (PWA) باستخدام React وTypeScript وVite مع vite-plugin-pwa، وصفحة الهبوط باستخدام Astro. ويجري تطوير تطبيق أندرويد باستخدام Flutter.',
+  'Status': 'الحالة',
+  'For now, units 1 to 3 (A1: greetings, introductions, and numbers) are ready to try in the demo. The demo content is still being reviewed by Arabic teachers.': 'حاليًا يمكن تجربة الوحدات من ١ إلى ٣ (A1: التحية والتعارف والأرقام) في النسخة التجريبية. وما زال محتوى العرض يحتاج إلى مراجعة معلمي اللغة العربية.',
+  'A web app for learning Arabic from scratch': 'تطبيق ويب لتعلم العربية للمبتدئين',
+  'The Midad landing page at midad.web.id.': 'صفحة مداد التعريفية على midad.web.id.',
+  'Free, no account. Progress stays on your device, and it works offline.': 'مجاني وبلا حساب. يُحفظ تقدمك على جهازك، ويعمل دون اتصال.',
   'Overview': 'نظرة عامة',
   'Project summary coming soon.': 'سيُضاف ملخص المشروع قريبًا.',
   'Developer': 'مطوّر',
@@ -886,6 +963,13 @@ export const resume: {
       ],
     },
   ],
+};
+
+/** Kartu Midad di halaman Belajar. Teks diambil dari landing midad.web.id (versi ID/EN/AR). */
+export const learnMidad = {
+  url: 'https://midad.web.id',
+  kicker: { id: 'Aplikasi web belajar bahasa Arab untuk pemula', en: 'A web app for learning Arabic from scratch' },
+  text: { id: 'Gratis, tanpa akun. Progres tersimpan di perangkatmu, dan bisa dipakai offline.', en: 'Free, no account. Progress stays on your device, and it works offline.' },
 };
 
 export const learnCourse = {
